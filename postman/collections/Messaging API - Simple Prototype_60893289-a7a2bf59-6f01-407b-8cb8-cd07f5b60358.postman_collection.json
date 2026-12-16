@@ -1,0 +1,578 @@
+{
+  "info": {
+    "_postman_id": "a7a2bf59-6f01-407b-8cb8-cd07f5b60358",
+    "name": "Messaging API - Simple Prototype",
+    "description": "The Messaging API facilitates secure communication among users, customer service representatives, and service center employees. It provides capabilities for creating, reading, updating, and deleting messages, ensuring a smooth and enhanced customer service and user experience.\n\nKey features:\n\n- Add message\n- Retrieve messages\n- Read message\n- Update message\n- Delete message\n    \n\n<img src=\"https://content.pstmn.io/1fd7a771-89c2-406e-a623-af38b0170be1/V2F2aW5nIHdpdGggbWVzc2FnZS5wbmc=\" alt=\"\" height=\"278\" width=\"174\">\n\n### Security and Privacy\n\n- Secure authentication and authorization mechanisms to ensure only intended recipients can read messages.\n- End-to-end encryption for message content to maintain confidentiality.\n- Data retention policies compliant with privacy laws and regulations.\n    \n\n### Scalability and Reliability\n\n- Designed to handle a significant number of concurrent users and message transactions.\n- Ensures high availability and consistent performance even during peak usage.\n    \n\n## Integration\n\n- API can be integrated with the Account API.\n- Supports integration with notification services for alerts on new messages.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add a message",
+      "id": "6fb7bd77-a8f8-487f-bdd5-4e5b53acccab",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"to\": \"john.doe\",\n   \"from\": \"jane.doe\",\n   \"subject\": \"Hello there!\",\n   \"body\": \"This is the message\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/messages",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "messages"
+          ]
+        },
+        "description": "Adds a message into the system."
+      },
+      "response": [
+        {
+          "id": "70d6cecd-288a-49e7-9e70-87bc1fbd8150",
+          "name": "Successful add of message",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n   \"to\": \"john.doe@example.com\",\n   \"from\": \"jane.doe@example.com\",\n   \"subject\": \"Hello there!\",\n   \"body\": \"This is the message\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n    \"to\": \"john.doe\",\n    \"from\": \"jane.doe\",\n    \"subject\": \"Hello there!\",\n    \"body\": \"This is the message\",\n    \"timestamp\": \"2024-01-16T14:31:43.423Z\",\n    \"id\": \"55e22165-e06e-436f-a233-bc061179210e\"\n}"
+        },
+        {
+          "id": "5d7054ff-bc72-45ab-b852-db9a92e536be",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n   \"to\": \"john.doe\",\n   \"from\": \"jane.doe\",\n   \"subject\": \"Hello there!\",\n   \"body\": \"This is the message\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n   \"message\": \"Unexpected error occured.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Retrieve messages",
+      "id": "5f193a25-1c39-44d7-be1f-1673524dedd6",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/messages?username=john.doe&q=&limit=25&page=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "messages"
+          ],
+          "query": [
+            {
+              "key": "username",
+              "value": "john.doe",
+              "description": "(Required) Username of the sender/reccipient of the messages."
+            },
+            {
+              "key": "q",
+              "value": "",
+              "description": "(Optional) Query to filter the messages"
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "(Optional) Limit the records returned."
+            },
+            {
+              "key": "page",
+              "value": "0",
+              "description": "(Optional) Which page is being returned."
+            }
+          ]
+        },
+        "description": "Retrieves all messages."
+      },
+      "response": [
+        {
+          "id": "967042aa-7cda-4a81-a947-b716fd4b6878",
+          "name": "Successful retrieval of messages",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages?username=john.doe&q=&limit=25&page=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "username",
+                  "value": "john.doe",
+                  "description": "(Required) Username of the sender/reccipient of the messages."
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "(Optional) Query to filter the messages"
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "(Optional) Limit the records returned."
+                },
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "(Optional) Which page is being returned."
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "[\n    {\n    \"id\": \"123\",\n    \"to\": \"jane.doe\",\n    \"from\": \"john.doe\",\n    \"subject\": \"Hello there!\",\n    \"body\": \"Can you help me?\",\n    \"timestamp\": \"2023-03-01T10:30:00Z\"\n    },\n    {\n    \"id\": \"234\",\n    \"to\": \"john.doe\",\n    \"from\": \"jane.doe\",\n    \"subject\": \"RE: Hello there!\",\n    \"body\": \"Hi, how can I help you?\",\n    \"timestamp\": \"2023-03-01T10:31:00Z\"\n    }    \n]"
+        },
+        {
+          "id": "0a4069a4-e28e-4d41-b063-81d2764ac2b8",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages"
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n   \"message\": \"Unexpected error occured.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update a message",
+      "id": "edf129d7-3232-4dc7-b164-2b13259d34de",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"to\": \"hello.doe\",\n   \"body\": \"This is the very much updated message\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/messages/:messageId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "messages",
+            ":messageId"
+          ],
+          "variable": [
+            {
+              "id": "4ef04f6e-789c-4bbc-a09b-083627f14c96",
+              "key": "messageId",
+              "value": "647d55c7-03f0-4ce7-a75b-0fbdd43c2041",
+              "description": "(Required) UUID of the message"
+            }
+          ]
+        },
+        "description": "Updates a message."
+      },
+      "response": [
+        {
+          "id": "e39bdf73-78a2-4f83-a669-b22ebc57a3dd",
+          "name": "The message corresponding to the provided `messageId` has been updated",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n   \"body\": \"This is the edited message\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages/:messageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                ":messageId"
+              ],
+              "variable": [
+                {
+                  "key": "messageId",
+                  "value": "123",
+                  "description": "(Required) UUID of the message"
+                }
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": ""
+        },
+        {
+          "id": "307531bb-de45-496b-8194-4ad9b9b90101",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"<string>\",\n  \"to\": \"<string>\",\n  \"from\": \"<string>\",\n  \"subject\": \"<string>\",\n  \"body\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages/:messageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                ":messageId"
+              ],
+              "variable": [
+                {
+                  "key": "messageId",
+                  "value": "",
+                  "description": "(Required) UUID of the message"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n   \"message\": \"Unexpected error occured.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete a message",
+      "id": "507b0569-85df-4f2a-8403-c9b578f3265d",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/messages/:messageId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "messages",
+            ":messageId"
+          ],
+          "variable": [
+            {
+              "id": "163b05c9-0e58-4f60-b909-f57bea6e18c1",
+              "key": "messageId",
+              "value": "6000c866-47b3-4b04-a2f9-d68d62e3d1e4",
+              "description": "(Required) UUID of the message"
+            }
+          ]
+        },
+        "description": "Deletes a message."
+      },
+      "response": [
+        {
+          "id": "c566dcc2-be33-420d-82f4-dc81e0ad4975",
+          "name": "Successful deletion of message",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages/:messageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                ":messageId"
+              ],
+              "variable": [
+                {
+                  "key": "messageId",
+                  "value": "123"
+                }
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": ""
+        },
+        {
+          "id": "25886f6b-5323-4350-85be-52a50162a749",
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/messages/:messageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "messages",
+                ":messageId"
+              ],
+              "variable": [
+                {
+                  "key": "messageId",
+                  "value": "123"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n   \"message\": \"Unexpected error occured.\"\n}"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "1ff5cd9e-4d86-479b-a0df-9e7ffa2c641d"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "9a6f4cdd-b92d-40de-9d1e-3984420e9015"
+      }
+    }
+  ]
+}
