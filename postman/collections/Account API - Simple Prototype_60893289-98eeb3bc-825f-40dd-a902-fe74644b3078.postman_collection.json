@@ -1,0 +1,274 @@
+{
+  "info": {
+    "_postman_id": "98eeb3bc-825f-40dd-a902-fe74644b3078",
+    "name": "Account API - Simple Prototype",
+    "description": "API to create and manage account data. The API defines basic CRUD (create, read, update, delete) operations for customers.\n\nKey features:\n\n- Add account\n- Get account\n- Update account\n- Delete account\n- Get all accounts\n    \n\n<img src=\"https://voyager.postman.com/illustration/privacy-policy-postman-illustration.svg\" width=\"256\" height=\"207\">",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Accounts",
+      "id": "ce0c8883-7e0e-4a56-af15-344284c2ff0d",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/v1/accounts?query=doe&limit=25",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "doe",
+              "description": "Optional parameter to filter the results by the specified last name."
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "Optional parameter to limit the maximum number of results returned by the API."
+            }
+          ]
+        },
+        "description": "Retrieves all account records and all their details. It has optional filters that allows the account list to be filtered by last name and limit the number of results."
+      },
+      "response": [
+        {
+          "id": "f529cb77-49be-473c-98a6-98b6efa27689",
+          "name": "Successful response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/v1/accounts?query=doe&limit=25",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "doe",
+                  "description": "Optional parameter to filter the results by the specified last name."
+                },
+                {
+                  "key": "limit",
+                  "value": "25",
+                  "description": "Optional parameter to limit the maximum number of results returned by the API."
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "name": "Content-Type",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "[\n   {\n       \"accountID\": \"123\",\n       \"first_name\": \"John\",\n       \"last_name\": \"Doe\",\n       \"email\": \"john.doe@example.com\"\n   },\n   {\n       \"accountID\": \"456\",\n       \"first_name\": \"Jane\",\n       \"last_name\": \"Doe\",\n       \"email\": \"jane.doe@example.com\"\n   }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Update Account",
+      "id": "fa3994dc-6acd-4638-8b93-6e0126128640",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"first_name\": \"Jonathan\",\n\"email\": \"johnathan@doe.com\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/v1/accounts/:accountID",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts",
+            ":accountID"
+          ],
+          "variable": [
+            {
+              "id": "fcdca54e-d202-449b-a3b4-a38ad9b0a099",
+              "key": "accountID",
+              "value": null
+            }
+          ]
+        },
+        "description": "Updates the details of the specified account. You can send only the properties and values that must be updated."
+      },
+      "response": [
+        {
+          "id": "42f4f167-8c65-46fb-b34e-be61993a14fd",
+          "name": "Successful response",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\"first_name\": \"Jonathan\",\n\"Last_name\": \"Doe\",\n\"email\": \"johnathan@doe.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/v1/accounts/:accountID",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                ":accountID"
+              ],
+              "variable": [
+                {
+                  "key": "accountID",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Delete Account",
+      "id": "62bb1565-c0ee-4311-89c9-182de7aa4cb8",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/v1/accounts/:accountID",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts",
+            ":accountID"
+          ],
+          "variable": [
+            {
+              "id": "0bd0e210-f581-4429-95b4-c24ceac483a1",
+              "key": "accountID",
+              "value": null
+            }
+          ]
+        },
+        "description": "Deletes a single account and all of their details by the customer's UUID."
+      },
+      "response": [
+        {
+          "id": "f22cdd44-b1f2-481e-9f07-628e9897468c",
+          "name": "Successful response",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/v1/accounts/:accountID",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                ":accountID"
+              ],
+              "variable": [
+                {
+                  "key": "accountID",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "Text",
+          "header": [],
+          "cookie": [],
+          "responseTime": null,
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "38c139ab-4fc2-4642-b334-9640d2726462"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "24dd8a42-cada-4c5e-915c-b004d1751833"
+      }
+    }
+  ]
+}
